@@ -4,96 +4,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sorteio Eletrônico Oficial - IF Baiano</title>
+  <meta name="description" content="Sorteio eletrônico público de vagas e auditoria do resultado, do Instituto Federal Baiano.">
   <!-- Favicon Institucional IF Baiano -->
   <link rel="icon" type="image/x-icon" href="favicon-if-baiano.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-if-baiano.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-if-baiano.png">
   <link rel="apple-touch-icon" href="favicon-if-baiano.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<!-- Global loading indicator IF Baiano -->
-<div id="loading-global" class="loading-overlay" role="status" aria-live="polite">
-    <div class="loader-container">
-        <div class="loader-logo-wrapper">
-            <img src="marca-if-baiano-vertical.png" alt="Logo IF Baiano" class="loader-logo-bg">
-            <img src="marca-if-baiano-vertical.png" alt="Logo IF Baiano" class="loader-logo-fill">
-        </div>
-        <div class="loader-bar">
-            <div class="loader-progress"></div>
-        </div>
-        <div id="loading-global-text" class="loader-text">Carregando o sistema de sorteio...</div>
-    </div>
+<div id="barra-brasil">
+<ul id="menu-barra-brasil">
+<li><a href="https://www.gov.br/pt-br">Brasil</a></li>
+<li><a href="https://www.gov.br/acessoainformacao/pt-br">Acesso à informação</a></li>
+</ul>
 </div>
-
-
-  <!-- Barra de Acessibilidade -->
-  <div class="accessibility-bar" role="navigation" aria-label="Controles de Acessibilidade">
-    <span>Acessibilidade:</span>
-    <button class="accessibility-btn" onclick="adjustFontSize(0.1)" aria-label="Aumentar tamanho do texto">
-      A+
-    </button>
-    <button class="accessibility-btn" onclick="adjustFontSize(-0.1)" aria-label="Diminuir tamanho do texto">
-      A-
-    </button>
-    <button class="accessibility-btn" onclick="toggleHighContrast()" aria-label="Alternar Alto Contraste">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;">
-        <circle cx="12" cy="12" r="10"></circle>
-        <path d="M12 2a10 10 0 0 0 0 20v-20Z" fill="currentColor"></path>
-      </svg>
-      Alto Contraste
-    </button>
-  </div>
-
-  <div class="app-container">
-    <!-- Cabeçalho Principal -->
-    <header class="app-header">
-      <div class="logo-container">
-        <!-- Logo IF Baiano Horizontal -->
-        <img src="marca-if-baiano-horizontal.png" alt="Logotipo do IF Baiano">
-      </div>
-      <div class="header-info">
-        <h1>Sorteio Eletrônico Público</h1>
-        <p>Plataforma oficial de sorteio de vagas e auditoria pública do Instituto Federal Baiano.</p>
-      </div>
-    </header>
-
+<div class="faixa-acesso">
+<div class="container">
+<ul class="atalhos-lista" aria-label="Atalhos de teclado">
+<li><a href="#conteudo" accesskey="1">Ir para o conteúdo <kbd>1</kbd></a></li>
+<li><a href="#abas" accesskey="2">Ir para o menu <kbd>2</kbd></a></li>
+<li><a href="#rodape" accesskey="4">Ir para o rodapé <kbd>4</kbd></a></li>
+</ul>
+<div class="acc-group" role="group" aria-label="Acessibilidade">
+<button id="btn-contraste" class="acc-btn" type="button" onclick="alternarContraste()">Alto contraste</button>
+<button class="acc-btn" type="button" onclick="ajustarFonte(-5)" aria-label="Diminuir fonte">A−</button>
+<button class="acc-btn" type="button" onclick="ajustarFonte(0)" aria-label="Fonte padrão">A</button>
+<button class="acc-btn" type="button" onclick="ajustarFonte(5)" aria-label="Aumentar fonte">A+</button>
+</div>
+</div>
+</div>
+<nav class="container trilha" aria-label="Você está aqui">
+<ol>
+<li><a href="https://www.gov.br/mec/pt-br">Ministério da Educação</a></li>
+<li><a href="https://ifbaiano.edu.br/portal/">IF Baiano</a></li>
+<li>Diretoria de Comunicação</li>
+<li aria-current="page">Sorteio eletrônico</li>
+</ol>
+</nav>
+<header class="cabecalho">
+<div class="container">
+<div class="marca">
+<img src="marca-if-baiano-horizontal.png" alt="Instituto Federal Baiano" class="logo-cor">
+<img src="marca-if-baiano-horizontal-branca.png" alt="Instituto Federal Baiano" class="logo-branca">
+<div>
+<h1>Sorteio Eletrônico Público</h1>
+<p>Sorteio de vagas e auditoria pública do Instituto Federal Baiano</p>
+</div>
+</div>
+</div>
+</header>
+<main id="conteudo" class="container conteudo" tabindex="-1">
     <!-- Navegação por Abas -->
-    <nav class="tabs-nav" role="tablist">
-      <button class="tab-link active" role="tab" aria-selected="true" aria-controls="sorteio-panel" id="sorteio-tab" onclick="switchTab('sorteio')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-          <line x1="9" y1="3" x2="9" y2="21"></line>
-          <line x1="15" y1="3" x2="15" y2="21"></line>
-          <line x1="3" y1="9" x2="21" y2="9"></line>
-          <line x1="3" y1="15" x2="21" y2="15"></line>
-        </svg>
+    <nav id="abas" class="abas" role="tablist">
+      <button class="tab-btn tab-link active" role="tab" aria-selected="true" aria-controls="sorteio-panel" id="sorteio-tab" onclick="switchTab('sorteio')">
         Realizar Sorteio
       </button>
-      <button class="tab-link" role="tab" aria-selected="false" aria-controls="auditoria-panel" id="auditoria-tab" onclick="switchTab('auditoria')">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
-          <path d="m9 12 2 2 4-4"></path>
-        </svg>
+      <button class="tab-btn tab-link" role="tab" aria-selected="false" aria-controls="auditoria-panel" id="auditoria-tab" onclick="switchTab('auditoria')">
         Auditar Sorteio (Transparência)
       </button>
     </nav>
 
     <!-- ABA 1: REALIZAR SORTEIO -->
-    <main id="sorteio-panel" class="tab-content active" role="tabpanel" aria-labelledby="sorteio-tab">
+    <div id="sorteio-panel" class="tab-content active" role="tabpanel" aria-labelledby="sorteio-tab">
       <div class="dashboard-grid">
         
         <!-- Formulário de Configuração do Sorteio -->
         <section class="card">
           <h2 class="card-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-              <circle cx="12" cy="12" r="3"></circle>
-            </svg>
             Parâmetros do Sorteio
           </h2>
           
@@ -104,8 +86,8 @@
             </div>
 
             <div class="form-group">
-              <label>Modo de Entrada de Candidatos</label>
-              <div style="display: flex; gap: 20px; margin-top: 5px;">
+              <span id="rotulo-modo" class="input-help">Modo de entrada de candidatos</span>
+              <div class="opcoes" role="radiogroup" aria-labelledby="rotulo-modo">
                 <label class="checkbox-label">
                   <input type="radio" name="modo-entrada" value="qtd" checked onclick="toggleModoEntrada('qtd')">
                   Apenas Quantidade
@@ -160,61 +142,39 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
-                <line x1="12" y1="9" x2="12" y2="13"></line>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
+            <button type="submit" class="btn btn-primary btn-largo">
               Realizar Sorteio Público
             </button>
           </form>
         </section>
 
         <!-- Resultados e Visualização da Ata de Sorteio -->
-        <section class="card print-visible" style="position: relative; min-height: 400px;">
+        <section class="card print-visible">
           <!-- Loader de Embaralhamento -->
           <div id="sort-loader" class="loader-overlay">
-            <div class="loader-container">
-              <div class="loader-logo-wrapper">
-                <img src="marca-if-baiano-vertical.png" alt="Logo IF Baiano" class="loader-logo-bg">
-                <img src="marca-if-baiano-vertical.png" alt="Logo IF Baiano" class="loader-logo-fill">
-              </div>
-              <div class="loader-bar">
+            <<div class="loader-bar">
                 <div class="loader-progress"></div>
               </div>
               <div class="loader-text" id="loader-text">Embaralhando candidatos...</div>
               <div class="loading-subtext">Algoritmo IFBSort v2 (SHA-256 e Fisher-Yates)</div>
-            </div>
           </div>
 
           <h2 class="card-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-              <polyline points="10 9 9 9 8 9"></polyline>
-            </svg>
             Resultado do Sorteio
           </h2>
 
-          <div id="sort-empty-state" style="text-align: center; padding: 40px 20px; color: var(--text-light);">
-            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px; opacity: 0.5;">
-              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-            </svg>
+          <div id="sort-empty-state" class="vazio">
             <p>Preencha os parâmetros à esquerda e clique em <b>"Realizar Sorteio Público"</b> para visualizar os resultados.</p>
           </div>
 
           <div id="sort-results-wrapper" style="display: none;" class="print-visible">
             <div class="result-header">
               <div class="result-meta">
-                <h3 id="print-curso-titulo" style="font-size: 1.3rem; margin-bottom: 4px;">Curso Técnico</h3>
-                <p style="font-size: 0.85rem; color: var(--text-light);">
+                <h3 id="print-curso-titulo">Curso Técnico</h3>
+                <p class="result-quando">
                   Realizado em: <span id="res-data-hora">--/--/---- --:--:--</span>
                 </p>
-                <div style="margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <div class="selos">
                   <span class="badge badge-primary semente-destaque">Semente: <b id="res-semente">--</b></span>
                   <span class="badge badge-success">Inscritos: <b id="res-inscritos">0</b></span>
                   <span class="badge badge-warning">Vagas: <b id="res-vagas">0</b></span>
@@ -247,29 +207,20 @@
           </div>
         </section>
       </div>
-    </main>
+    </div>
 
     <!-- ABA 2: AUDITAR SORTEIO -->
-    <main id="auditoria-panel" class="tab-content" role="tabpanel" aria-labelledby="auditoria-tab">
+    <div id="auditoria-panel" class="tab-content" role="tabpanel" aria-labelledby="auditoria-tab">
       <div class="dashboard-grid">
         
         <!-- Formulário de Auditoria -->
         <section class="card">
           <h2 class="card-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
-              <path d="m9 12 2 2 4-4"></path>
-            </svg>
             Parâmetros de Auditoria
           </h2>
           
           <form id="form-auditoria" onsubmit="event.preventDefault(); processaAuditoria();">
             <div class="alert alert-info">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
               <div>
                 <b>O que é Auditoria?</b> Qualquer sorteio eletrônico oficial do IF Baiano publica sua Semente ao final. Informando a mesma semente, o mesmo número de candidatos e a mesma quantidade de vagas, o sistema gerará exatamente o mesmo resultado. A versão do algoritmo é reconhecida pela própria semente: sementes numéricas são da versão 1, e sementes iniciadas por <b>v2-</b> são da versão 2.
               </div>
@@ -280,7 +231,7 @@
               <a href="como-auditar.html" class="link-tutorial">Como auditar, passo a passo</a>
             </p>
 
-            <div class="form-group" style="margin-top: 10px;">
+            <div class="form-group">
               <label for="aud-semente">Semente (Seed) Publicada</label>
               <input type="text" id="aud-semente" placeholder="Ex: 1783948576102 ou v2-3f9a1c0b7e24d568" required>
               <span class="input-help">Copie a semente exatamente como aparece na ata do sorteio.</span>
@@ -296,45 +247,33 @@
               <input type="number" id="aud-vagas" min="0" max="99999" placeholder="Ex: 40" required>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
-              </svg>
+            <button type="submit" class="btn btn-primary btn-largo">
               Gerar Lista de Auditoria
             </button>
           </form>
         </section>
 
         <!-- Resultados e Confronto da Auditoria -->
-        <section class="card" style="position: relative; min-height: 400px;">
+        <section class="card">
           <!-- Loader de Auditoria -->
           <div id="aud-loader" class="loader-overlay">
-            <div class="spinner"></div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
             <div class="loading-text">Reconstruindo sorteio...</div>
             <div class="loading-subtext">Aplicando o algoritmo IFBSort indicado pela semente</div>
           </div>
 
           <h2 class="card-title">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
-              <path d="m9 12 2 2 4-4"></path>
-            </svg>
             Lista de Auditoria Gerada
           </h2>
 
-          <div id="aud-empty-state" style="text-align: center; padding: 40px 20px; color: var(--text-light);">
-            <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px; opacity: 0.5;">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="12" y1="16" x2="12" y2="12"></line>
-              <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
+          <div id="aud-empty-state" class="vazio">
             <p>Preencha os parâmetros à esquerda e clique em <b>"Gerar Lista de Auditoria"</b> para iniciar a auditoria pública.</p>
           </div>
 
           <div id="aud-results-wrapper" style="display: none;">
             <!-- Painel de Confronto Rápido -->
             <div class="audit-compare-box">
-              <label for="aud-compare-input" style="font-size: 0.95rem; color: var(--primary-color);">
+              <label for="aud-compare-input">
                 <b>Confrontar com o Resultado Publicado</b>
               </label>
               <textarea id="aud-compare-input" rows="3" placeholder="Cole aqui a lista oficial: pode ser o texto da ata, o CSV exportado ou só os números de inscrição, em ordem de classificação." oninput="confrontaResultados()"></textarea>
@@ -343,10 +282,10 @@
               </div>
             </div>
 
-            <div class="result-header" style="margin-top: 20px;">
+            <div class="result-header">
               <div class="result-meta">
                 <h3>Lista Auditada</h3>
-                <div style="margin-top: 8px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <div class="selos">
                   <span class="badge badge-primary semente-destaque">Semente: <b id="aud-res-semente">--</b></span>
                   <span class="badge badge-success">Inscritos: <b id="aud-res-inscritos">0</b></span>
                   <span class="badge badge-warning">Vagas: <b id="aud-res-vagas">0</b></span>
@@ -367,43 +306,35 @@
           </div>
         </section>
       </div>
-    </main>
+    </div>
 
-    <!-- Rodapé -->
-    <footer>
-      <p>Desenvolvido pela DiCom - Diretoria de Comunicação</p>
-      <p style="font-size: 0.75rem; margin-top: 5px; opacity: 0.8;">
-        IF Baiano
-      </p>
-    </footer>
-  </div>
-
+</main>
+<footer id="rodape" class="rodape">
+<div class="container">
+<div>
+<img src="marca-if-baiano-horizontal-branca.png" alt="Instituto Federal Baiano">
+<p>Diretoria de Comunicação do Instituto Federal Baiano, Ministério da Educação</p>
+</div>
+<div>
+<h2>Contato de imprensa</h2>
+<p><a href="mailto:imprensa@ifbaiano.edu.br">imprensa@ifbaiano.edu.br</a></p>
+</div>
+<div>
+<h2>Serviços</h2>
+<ul>
+<li><a href="https://falabr.cgu.gov.br/" target="_blank" rel="noopener">Fala.BR, ouvidoria</a></li>
+<li><a href="https://ifbaiano.edu.br/portal/ouvidoria/" target="_blank" rel="noopener">Ouvidoria do IF Baiano</a></li>
+<li><a href="https://ifbaiano.edu.br/portal/acesso-a-informacao/" target="_blank" rel="noopener">Acesso à informação</a></li>
+<li><a href="https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca" target="_blank" rel="noopener">Privacidade e proteção de dados</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<script src="acesso-ifbaiano.js"></script>
+<script src="https://barra.brasil.gov.br/barra_2.0.js" defer></script>
   <!-- Motor de sorteio (v1 congelada para auditoria + v2) -->
   <script src="motor-sorteio.js"></script>
   <script>
-    // Configurações Globais e de Acessibilidade
-    let currentZoom = 1.0;
-    
-    function adjustFontSize(amount) {
-      currentZoom += amount;
-      if (currentZoom < 0.8) currentZoom = 0.8;
-      if (currentZoom > 1.6) currentZoom = 1.6;
-      document.documentElement.style.setProperty('--font-scale', currentZoom + 'rem');
-    }
-
-    function toggleHighContrast() {
-      document.body.classList.toggle('high-contrast');
-      const isHc = document.body.classList.contains('high-contrast');
-      localStorage.setItem('high-contrast', isHc ? '1' : '0');
-    }
-
-    // Carregar configurações locais salvas
-    window.addEventListener('DOMContentLoaded', () => {
-      if (localStorage.getItem('high-contrast') === '1') {
-        document.body.classList.add('high-contrast');
-      }
-    });
-
     // Alternância de Abas (Tabs)
     function switchTab(tabName) {
       const tabs = ['sorteio', 'auditoria'];
@@ -1002,14 +933,14 @@
         if (auditoriaList[i] === numerosInseridos[i]) {
           acertos++;
           if (el) {
-            el.style.border = "2px solid #2E7D32";
-            el.style.backgroundColor = "rgba(46, 125, 50, 0.15)";
+            el.style.border = "2px solid var(--color-accent)";
+            el.style.backgroundColor = "color-mix(in oklab, var(--color-accent) 12%, transparent)";
           }
         } else {
           erros++;
           if (el) {
-            el.style.border = "2px solid #C80710";
-            el.style.backgroundColor = "rgba(200, 7, 16, 0.15)";
+            el.style.border = "2px dashed var(--color-error)";
+            el.style.backgroundColor = "color-mix(in oklab, var(--color-error) 12%, transparent)";
           }
         }
       }
@@ -1019,11 +950,11 @@
       if (erros === 0 && totalFaltando === 0) {
         statusContainer.innerHTML = `
           <div class="alert alert-success" style="margin-top: 10px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <polyline points="20 6 9 17 4 12"></polyline>
             </svg>
             <div>
-              <b>CONFRONTO BATEU 100%!</b><br/>
+              <b>Confronto bateu 100%</b><br/>
               A lista inserida coincide perfeitamente com a auditoria oficial gerada pelo motor <b>IFBSort</b> para a semente <b>${auditoriaAtual.semente}</b>.
             </div>
           </div>
@@ -1031,13 +962,13 @@
       } else if (erros > 0) {
         statusContainer.innerHTML = `
           <div class="alert alert-danger" style="margin-top: 10px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="8" x2="12" y2="12"></line>
               <line x1="12" y1="16" x2="12.01" y2="16"></line>
             </svg>
             <div>
-              <b>DIVERGÊNCIA ENCONTRADA!</b><br/>
+              <b>Divergência encontrada</b><br/>
               Foram detectadas <b>${erros} divergências</b> de classificação. As posições divergentes estão assinaladas em vermelho na lista.
             </div>
           </div>
@@ -1046,7 +977,7 @@
         statusContainer.innerHTML = `
           <div class="alert alert-warning" style="margin-top: 10px;">
             <div>
-              <b>LISTA COLADA MAIOR QUE A AUDITADA</b><br/>
+              <b>Lista colada maior que a auditada</b><br/>
               Os ${acertos} classificados da auditoria batem, mas a lista colada tem <b>${-totalFaltando}</b> número(s) a mais que o total de ${auditoriaList.length} inscritos. Confira o total de inscritos informado.
             </div>
           </div>
@@ -1054,13 +985,13 @@
       } else if (totalFaltando > 0) {
         statusContainer.innerHTML = `
           <div class="alert alert-info" style="margin-top: 10px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="16" x2="12" y2="12"></line>
               <line x1="12" y1="8" x2="12.01" y2="8"></line>
             </svg>
             <div>
-              <b>LISTA PARCIALMENTE CONFRONTADA</b><br/>
+              <b>Lista parcialmente confrontada</b><br/>
               Os primeiros ${acertos} classificados batem perfeitamente. Faltam <b>${totalFaltando}</b> candidatos para completar a lista auditada total de ${auditoriaList.length}.
             </div>
           </div>
@@ -1068,40 +999,5 @@
       }
     }
   </script>
-<script>
-
-let startTimeLoading = 0;
-function showLoading(show, message) {
-    const loader = document.getElementById('loading-global');
-    if (!loader) return;
-    if (show) {
-        if (message) {
-            const textEl = document.getElementById('loading-global-text') || loader.querySelector('.loader-text');
-            if (textEl) textEl.textContent = message;
-        }
-        startTimeLoading = Date.now();
-        loader.style.display = 'flex';
-        void loader.offsetHeight;
-        loader.style.opacity = '1';
-        loader.style.visibility = 'visible';
-    } else {
-        const elapsed = Date.now() - startTimeLoading;
-        const minDuration = 300;
-        const remaining = Math.max(0, minDuration - elapsed);
-        setTimeout(() => {
-            loader.style.opacity = '0';
-            loader.style.visibility = 'hidden';
-            setTimeout(() => {
-                loader.style.display = 'none';
-            }, 400);
-        }, remaining);
-    }
-}
-
-window.addEventListener('load', function() {
-    showLoading(true);
-    showLoading(false);
-});
-</script>
 </body>
 </html>

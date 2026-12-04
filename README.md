@@ -78,3 +78,11 @@ Desenvolvido pela DiCom, Diretoria de Comunicação do IF Baiano.
 
 ### 01/10/2026
 - Corrigido o favicon, que não carregava. O `index.html` não declarava nenhum ícone, e o `favicon.ico` da pasta era uma cópia em PNG do logo vertical com a extensão trocada. Copiados os favicons oficiais (`favicon-if-baiano.ico` e `favicon-if-baiano.png`, de `.agents/`) e declarados no `<head>`. Os arquivos antigos `favicon.ico` e `favicon.png` foram mantidos, mas não são mais usados.
+
+
+## Atualização de 04/12/2026: sistema visual IF Baiano
+
+- Páginas de sorteio e de auditoria no Padrão Mínimo Gov.br, com as cores oficiais, Rawline e Open Sans.
+- Alto contraste e ajuste de fonte comuns aos demais portais.
+- Retirada a tela de espera no carregamento da página; o tempo de exibição do sorteio foi mantido.
+- Motor de sorteio e verificador em Python inalterados. Ata, CSV e auditoria conferidos como idênticos.
